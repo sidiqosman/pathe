@@ -294,9 +294,12 @@ export const parse: typeof path.parse = function (p) {
     const rest = normalized.slice(root.length);
     const base = rest ? basename(rest) : "";
     const extension = extname(base);
+    // dirname() strips trailing separators, which would drop dir below
+    // the share root (e.g. //server/share/file.txt); bound it at root.
+    const dir = rest ? dirname(normalized) : root;
     return {
       root,
-      dir: rest ? dirname(normalized) : root,
+      dir: dir.length < root.length ? root : dir,
       base,
       ext: extension,
       name: base.slice(0, base.length - extension.length),

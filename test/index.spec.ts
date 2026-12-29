@@ -362,6 +362,28 @@ it("parse", () => {
     ext: "",
     name: "",
   });
+  // dir must not escape the UNC root
+  expect(parse("//server/share/file.txt")).to.deep.equal({
+    root: "//server/share/",
+    dir: "//server/share/",
+    base: "file.txt",
+    ext: ".txt",
+    name: "file",
+  });
+  expect(parse("//server/share/cache/")).to.deep.equal({
+    root: "//server/share/",
+    dir: "//server/share/",
+    base: "cache",
+    ext: "",
+    name: "cache",
+  });
+  expect(parse("//server/share//")).to.deep.equal({
+    root: "//server/share/",
+    dir: "//server/share/",
+    base: "",
+    ext: "",
+    name: "",
+  });
 });
 
 runTest("relative", relative, [
